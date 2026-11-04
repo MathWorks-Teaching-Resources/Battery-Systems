@@ -1,3 +1,5 @@
-%  Post-run script for StateOfChargeSoln.mlx
+%  Post-run script for StateOfChargeSoln.m
 % ---- Post-run commands -----
+% <matlab:ShareFeedback Share your feedback>
+
  

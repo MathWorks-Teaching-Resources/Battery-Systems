@@ -1,5 +1,7 @@
-%  Pre-run script for ThermalModeling.mlx
+%  Pre-run script for ThermalModeling.m
 % ---- Known Issues     -----
 KnownIssuesID = "";
 % ---- Pre-run commands -----
+% <matlab:ShareFeedback Share your feedback>
+
  

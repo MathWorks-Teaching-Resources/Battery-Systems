@@ -1,5 +1,7 @@
-%  Pre-run script for ModelingWithSimscape.mlx
+%  Pre-run script for ModelingWithSimscape.m
 % ---- Known Issues     -----
 KnownIssuesID = "";
 % ---- Pre-run commands -----
+% <matlab:ShareFeedback Share your feedback>
+
  

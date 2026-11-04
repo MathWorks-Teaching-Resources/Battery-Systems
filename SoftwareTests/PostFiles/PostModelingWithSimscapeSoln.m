@@ -1,3 +1,5 @@
-%  Post-run script for ModelingWithSimscapeSoln.mlx
+%  Post-run script for ModelingWithSimscapeSoln.m
 % ---- Post-run commands -----
+% <matlab:ShareFeedback Share your feedback>
+
  

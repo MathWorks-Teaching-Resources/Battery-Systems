@@ -1,3 +1,5 @@
-%  Post-run script for ThermalModeling.mlx
+%  Post-run script for ThermalModeling.m
 % ---- Post-run commands -----
+% <matlab:ShareFeedback Share your feedback>
+
  
