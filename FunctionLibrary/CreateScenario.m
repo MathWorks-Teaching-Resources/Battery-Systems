@@ -2,6 +2,9 @@
 %[text] 
 
 function [Time,Current,Voltage,SoC] = CreateScenario(opts)
+% CreateScenario Simulate battery measurements at the requested sample times.
+% The internal 0.01 s integration grid includes FinalTime, using a shorter
+% last step when necessary.
 arguments
     opts.FinalTime (1,1) double
     opts.SampleTime (1,1) double
@@ -30,6 +33,9 @@ end
     
 
     t = 0:1e-2:FinalTime;
+    if t(end) < FinalTime
+        t(end+1) = FinalTime;
+    end
     i = zeros(size(t));
     vp = zeros(size(t));
     s = zeros(size(t));
@@ -38,11 +44,12 @@ end
     s(1) = SoC0;
 
     for k = 2:length(t)
+        dt = t(k) - t(k-1);
         i(k) = ScenarioCurrent(t(k),MaxCurrent,Type);
         dvp = i(k)/Cpol - vp(k-1)/(Rpol*Cpol);
         ds = -i(k)/(3600*Q);
-        s(k) = s(k-1) + 1e-2*ds;
-        vp(k) = vp(k-1) + 1e-2*dvp;
+        s(k) = s(k-1) + dt*ds;
+        vp(k) = vp(k-1) + dt*dvp;
     end
 
     OCV = interp1(LiIon.Characteristic.SoC,LiIon.Characteristic.OCV,s);
